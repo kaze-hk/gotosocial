@@ -149,7 +149,7 @@ func (fts Fts) Match1(q *bun.SelectQuery, query string) *bun.SelectQuery {
 		case TokenizerTypeTrigram:
 			if query = trim(query); query != "" {
 				q = q.Where("lower(?.?) % lower(?)", fts.Table, fts.Columns[0], query)
-				q = q.OrderExpr("similarity(lower(?.?), lower(?)) ASC", fts.Table, fts.Columns[0], query)
+				q = q.OrderExpr("similarity(lower(?.?), lower(?)) DESC", fts.Table, fts.Columns[0], query)
 			}
 		default:
 			panic("unreachable")
