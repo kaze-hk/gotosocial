@@ -20,34 +20,12 @@ package migrations
 import (
 	"context"
 
-	"code.superseriousbusiness.org/gotosocial/internal/db/postgres"
 	"github.com/uptrace/bun"
-	"github.com/uptrace/bun/dialect"
 )
 
 func init() {
 	up := func(ctx context.Context, db *bun.DB) error {
-		switch db.Dialect().Name() {
-		case dialect.SQLite:
-			// this is a postgres-only operation.
-			return nil
-
-		case dialect.PG:
-			// see: 20260825213641_add_sqlite_fts_tables.go
-			// for an important note about why there's two
-			// sets of FTS index creation migration files.
-			if err := postgres.DropFtsIndices(ctx, db); //
-			err != nil {
-				return err
-			} else if err := postgres.CreateFtsIndices(ctx, db); //
-			err != nil {
-				return err
-			}
-			return nil
-
-		default:
-			panic("unreachable")
-		}
+		return nil // noop, replaced by next migration
 	}
 
 	down := func(ctx context.Context, db *bun.DB) error {
