@@ -92,8 +92,8 @@ func createFtsIndices(
 			}
 
 		case dbpkg.TokenizerTypeTrigram:
-			// Create a GIN index on this table using case insensitive trigrams tokenizing.
-			_, err := db.NewRaw("CREATE INDEX ? ON ? USING GIN (lower(?) gin_trgm_ops)",
+			// Create a GIST index on this table using case insensitive trigrams tokenizing.
+			_, err := db.NewRaw("CREATE INDEX ? ON ? USING GIST (lower(?) gist_trgm_ops)",
 				name, table, col).Exec(ctx)
 			if err != nil {
 				return gtserror.Newf("error creating index %s: %w", name, err)
